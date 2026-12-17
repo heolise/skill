@@ -1,39 +1,30 @@
 # Video Report Skills
 
-给 Codex 一支视频和一份设计规范，输出可独立打开的 HTML 总结。报告保留内容来源和可用的章节时间戳，章节数量由视频内容决定。
+给 Codex 一支视频和一份设计规范，输出可独立打开的 HTML 总结。报告保留内容来源和章节时间戳，章节数量由视频内容决定。
 
-## 包含的技能
+## 实测示例
 
-| 技能 | 用途 |
-| --- | --- |
-| [`$video-report`](skills/video-report/SKILL.md) | 串起内容获取、摘要、设计选择和 HTML 验收 |
-| [`$video-content`](skills/video-content/SKILL.md) | 从字幕、同集文稿或本地音视频获取可核对的内容 |
-| [`$video-report-html`](skills/video-report-html/SKILL.md) | 使用 `design.md` 排版并输出 HTML |
+《全球怎么同时陷入国债危机了？》基于小Lin说在 B 站发布的视频和 734 条中文自动字幕整理。报告沿用现有 `design.md`，分成五节，章节标题旁的时间戳指向 B 站原视频。
+
+[打开或下载完整 HTML](video-report/examples/video-summary-BV1SVkHzwEPF.html) · [B 站原视频](https://www.bilibili.com/video/BV1SVkHzwEPF/)
+
+![HTML 视频报告预览](video-report/examples/preview.png)
 
 ## 安装
 
-下面以 Windows PowerShell 为例。将三个技能目录复制到 Codex 的全局技能目录。
+把下面这段直接发给 Codex 或支持 Skills 的 Agent：
 
-```powershell
-git clone --branch skill https://github.com/heolise/skill.git video-report-skills
-Set-Location video-report-skills
+> 请从 https://github.com/heolise/skill/tree/skill/video-report 安装这套 Codex 技能。把 `video-report/SKILL.md` 安装为全局技能 `video-report`，再把 `video-report/skills/video-content/` 和 `video-report/skills/video-report-html/` 分别完整安装为两个全局技能，保留各自的脚本和资源。先检查已有同名技能，遇到冲突时告诉我。检查 uv 和 Python 3.12，整理 B 站视频时按需安装 bilibili-cli，从截图、网站或 Figma 提取新设计时按需安装 AnyDesign。完成后告诉我怎么调用 `$video-report`。
 
-$skillsDir = Join-Path ([Environment]::GetFolderPath('UserProfile')) '.codex/skills'
-New-Item -ItemType Directory -Force -Path $skillsDir | Out-Null
+## 技能目录
 
-foreach ($skill in 'video-report', 'video-content', 'video-report-html') {
-  $target = Join-Path $skillsDir $skill
-  if (Test-Path -LiteralPath $target) {
-    Write-Warning "已有技能 $target，请保留自己的版本或手动更新。"
-    continue
-  }
-  Copy-Item -LiteralPath (Join-Path 'skills' $skill) -Destination $target -Recurse
-}
-```
+| 技能 | 用途 |
+| --- | --- |
+| [`$video-report`](video-report/SKILL.md) | 串起内容获取、摘要、设计选择和 HTML 验收 |
+| [`$video-content`](video-report/skills/video-content/SKILL.md) | 从字幕、同集文稿或本地音视频获取可核对的内容 |
+| [`$video-report-html`](video-report/skills/video-report-html/SKILL.md) | 使用 `design.md` 排版并输出 HTML |
 
-- HTML 渲染和本地转写使用 [uv](https://docs.astral.sh/uv/getting-started/installation/) 与 Python 3.12 运行，uv 会为脚本准备依赖。
-- 读取 B 站字幕时，单独安装 [bilibili-cli](https://github.com/jackwener/bilibili-cli)，可用 `uv tool install bilibili-cli`。可按上游说明为 Codex 安装对应的技能说明。用 `bili status --yaml` 检查登录；需要扫码时跟随 [视频内容技能的登录说明](skills/video-content/SKILL.md#b-站登录与空字幕)。
-- 从截图、参考网页或 Figma 提取新设计时，单独安装 [AnyDesign](https://github.com/uxKero/anydesign)。手头已有 `design.md` 时，可以直接用它排版。
+扫码登录遇到问题时，查看 [B 站登录与空字幕](video-report/skills/video-content/SKILL.md#b-站登录与空字幕)。
 
 ## 使用
 

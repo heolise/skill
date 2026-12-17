@@ -12,6 +12,8 @@ description: 将 B 站、YouTube、本地视频或字幕做成独立的 HTML 总
 | `anydesign` | 从截图、参考网站或 Figma 提取设计规范，生成并校验 `design.md` |
 | `video-report-html` | 将提炼后的内容按选定的 `design.md` 渲染成 HTML 并检查 |
 
+本目录随附 `skills/video-content/` 和 `skills/video-report-html/`。从仓库直接调用时可读取这些入口，全局安装后按技能名调用。
+
 ## 确定设计输入
 
 - **用户指定现有设计文件。** 直接使用该文件。用户只说“已有的 design.md”或未指定新的参考时，优先使用当前项目根目录的 `design.md`，再看当前任务中的同类文件。多个版本且上下文无法区分时再确认。

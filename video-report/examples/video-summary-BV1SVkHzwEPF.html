@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全球怎么同时陷入国债危机了？｜视频总结</title>
+<style>
+:root {
+  --canvas: #F6F7FC;
+  --surface: #FFFFFF;
+  --ink: #243249;
+  --muted: #59677B;
+  --number: #52677F;
+  --rule: #D7DCE7;
+  --blue: #DFEFFF;
+  --mint: #D8F5E7;
+  --paper: #FFF5CC;
+  --fold-color: #F0DFA0;
+  --diagram-header: #EEE7F7;
+  --diagram-border: #E8E2EF;
+  --diagram-line: #B6A6D5;
+  --diagram-title: #584368;
+  --diagram-label: #675078;
+  --comparison-label: #42657F;
+  --comparison-blue: #C9DFF5;
+  --comparison-purple: #DFD5F0;
+  --page-inline: 10px;
+  --page-block: 24px;
+  --reading-inline: 38px;
+  --column-gap: 18px;
+  --callout-padding: 24px;
+  --note-padding: 28px;
+  --section-gap: 48px;
+  --page-radius: 26px;
+  --callout-radius: 22px;
+  --panel-radius: 16px;
+  --note-radius: 4px;
+  --display-size: 36px;
+  --display-leading: 1.2;
+  --display-weight: 800;
+  --chapter-size: 30px;
+  --chapter-leading: 1.25;
+  --chapter-weight: 750;
+  --chapter-number-size: 30px;
+  --chapter-number-leading: 1.25;
+  --chapter-number-weight: 900;
+  --metric-size: 26px;
+  --metric-leading: 1.25;
+  --metric-weight: 800;
+  --subheading-size: 22px;
+  --subheading-leading: 1.35;
+  --subheading-weight: 700;
+  --body-size: 18px;
+  --body-leading: 1.65;
+  --body-weight: 400;
+  --metadata-size: 15px;
+  --metadata-leading: 1.5;
+  --metadata-weight: 400;
+  --footer-size: 14px;
+  --footer-leading: 1.5;
+  --footer-weight: 400;
+  --report-font: "Outfit", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+:root { color-scheme: light; font-family: var(--report-font); }
+
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: var(--page-block) var(--page-inline);
+  background: var(--canvas);
+  color: var(--ink);
+  font-size: var(--body-size);
+  line-height: var(--body-leading);
+  font-weight: var(--body-weight);
+}
+.report {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: var(--reading-inline);
+  border-radius: var(--page-radius);
+  background: var(--surface);
+}
+h1, h2, h3, p, dl, dd, figure { margin: 0; }
+h1 { font-size: var(--display-size); font-weight: var(--display-weight); line-height: var(--display-leading); }
+h2 { font-size: var(--chapter-size); font-weight: var(--chapter-weight); line-height: var(--chapter-leading); }
+h3, figcaption { font-size: var(--subheading-size); font-weight: var(--subheading-weight); line-height: var(--subheading-leading); }
+.intro { margin-top: 18px; }
+.source-line { margin-top: 18px; color: var(--muted); font-size: var(--metadata-size); line-height: var(--metadata-leading); font-weight: var(--metadata-weight); }
+a { color: inherit; text-underline-offset: .2em; }
+a:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--comparison-label);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+.chapter { margin-top: var(--section-gap); }
+.chapter h2 {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 18px;
+  margin-bottom: 22px;
+}
+.chapter-number {
+  min-width: 39px;
+  color: var(--number);
+  font-size: var(--chapter-number-size);
+  font-weight: var(--chapter-number-weight);
+  line-height: var(--chapter-number-leading);
+  font-variant-numeric: tabular-nums;
+}
+.chapter > * + :not(h2) { margin-top: 22px; }
+.chapter > h2 + p { margin-top: 0; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--column-gap); }
+.rule-title { display: flex; align-items: center; gap: 16px; font-size: 18px; }
+.rule-title::after { content: ""; flex: 1; border-top: 1px solid var(--rule); }
+.comparison { margin-top: 18px; }
+.comparison > div { border-left: 2px solid var(--comparison-blue); padding-left: 18px; }
+.comparison > div + div { border-color: var(--comparison-purple); }
+.comparison dt { color: var(--comparison-label); font-weight: 700; }
+.comparison dd, .callout p, .paper-note p { margin-top: 8px; }
+.callout { border-radius: var(--callout-radius); background: var(--blue); padding: var(--callout-padding); }
+.mint { background: var(--mint); }
+.paper-note {
+  --fold: 30px;
+  position: relative;
+  border-radius: var(--note-radius);
+  background: var(--paper);
+  clip-path: polygon(0 0, calc(100% - var(--fold)) 0, 100% var(--fold), 100% 100%, 0 100%);
+  padding: var(--callout-padding) var(--note-padding);
+}
+.paper-note::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto auto;
+  width: var(--fold);
+  height: var(--fold);
+  background: var(--fold-color);
+}
+.branch { border: 1px solid var(--diagram-border); border-radius: var(--panel-radius); }
+.branch figcaption {
+  padding: 18px 20px;
+  border-radius: calc(var(--panel-radius) - 1px) calc(var(--panel-radius) - 1px) 0 0;
+  background: var(--diagram-header);
+  color: var(--diagram-title);
+  text-align: center;
+}
+.branch-grid {
+  --branch-padding: 24px;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 48px var(--branch-padding) 28px;
+}
+.branch-grid::before {
+  content: "";
+  position: absolute;
+  top: 35px;
+  inset-inline: calc((100% + 4 * var(--branch-padding)) / 6);
+  border-top: 2px solid var(--diagram-line);
+}
+.branch-item { position: relative; padding: 0 14px; }
+.branch-item::before {
+  content: "";
+  position: absolute;
+  top: -13px;
+  left: calc(50% - 1px);
+  height: 13px;
+  border-left: 2px solid var(--diagram-line);
+}
+.branch-item:nth-child(2)::before { top: -48px; height: 48px; }
+.branch-item h3 { color: var(--diagram-label); text-align: center; }
+.branch-item p { margin-top: 10px; }
+.flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: 16px;
+}
+.flow span { display: block; }
+.flow strong { display: block; margin-top: 4px; font-size: var(--metric-size); line-height: var(--metric-leading); font-weight: var(--metric-weight); }
+.flow-arrow { color: var(--number); font-size: 28px; }
+.flow-outcome { border-left: 1px solid var(--rule); padding-left: 18px; }
+mark { background: linear-gradient(transparent 64%, var(--paper) 64%); color: inherit; }
+.timestamp { color: var(--muted); font-size: var(--metadata-size); font-weight: var(--metadata-weight); white-space: nowrap; }
+footer { margin-top: 36px; padding-top: 16px; border-top: 1px solid var(--rule); font-size: var(--footer-size); line-height: var(--footer-leading); font-weight: var(--footer-weight); }
+summary { width: fit-content; min-height: 44px; padding: 10px 0; cursor: pointer; }
+details p + p { margin-top: 8px; }
+details p, .footer-line { color: var(--muted); }
+.footer-line { display: flex; justify-content: space-between; gap: 12px; margin-top: 12px; }
+
+@media (max-width: 620px) {
+  body { padding-block: 10px; font-size: 16px; }
+  .report { padding: 24px 20px; }
+  h1 { font-size: 29px; }
+  h2 { font-size: 24px; }
+  h3, figcaption { font-size: 19px; }
+  .chapter { margin-top: 36px; }
+  .chapter h2 { gap: 10px; margin-bottom: 16px; }
+  .chapter-number { min-width: 33px; font-size: inherit; }
+  .pair, .branch-grid, .flow { grid-template-columns: minmax(0, 1fr); }
+  .callout, .paper-note { padding: 20px; }
+  .paper-note h3 { padding-right: 12px; }
+  .branch-grid { gap: 18px; padding: 22px 20px; }
+  .branch-grid::before, .branch-item::before { content: none; }
+  .branch-item { padding: 0 0 0 12px; border-left: 2px solid var(--diagram-line); }
+  .branch-item h3 { text-align: left; }
+  .branch-item p { margin-top: 4px; }
+  .flow { gap: 9px; }
+  .flow strong { font-size: 22px; }
+  .flow-arrow { justify-self: start; transform: rotate(90deg); line-height: 1; }
+  .flow-outcome { padding: 10px 0 0; border: 0; border-top: 1px solid var(--rule); }
+}
+
+</style>
+</head>
+<body>
+<main class="report">
+<article aria-labelledby="report-title">
+  <header>
+    <h1 id="report-title">全球怎么同时陷入国债危机了？</h1>
+    <p class="intro">小Lin说把多国长期国债收益率同时上行，放回金融危机后十多年低利率的背景里看。通胀回升推高短期利率，央行减少购债，部分长期买家也在退场。政府缩减开支的速度赶不上融资成本上涨，于是债务负担与市场担忧可能彼此放大。</p>
+    <p class="source-line">小Lin说 · 22 分 09 秒 · B 站中文字幕版 · <a href="https://www.bilibili.com/video/BV1SVkHzwEPF/">原视频</a></p>
+  </header>
+  <section class="chapter" aria-labelledby="chapter-1">
+  <h2 id="chapter-1"><span class="chapter-number" aria-hidden="true">01</span><span>通胀解释了加息，长债还要看谁在买 <a class="timestamp" href="https://www.bilibili.com/video/BV1SVkHzwEPF/?t=109">01:49</a></span></h2>
+  <p>能源供给冲击可能推升物价，并引发央行加息预期。但视频指出，长期通胀预期的变化不足以解释这一轮长期收益率的涨幅。关键要看长期国债的供需。</p>
+<div><h3 class="rule-title">两种利率从哪里来</h3><dl class="pair comparison"><div><dt>短期利率</dt><dd>央行的政策利率直接影响短端融资条件。</dd></div><div><dt>长期收益率</dt><dd>市场上卖债的人多、愿意接盘的人少，债券价格下跌，收益率上升。</dd></div></dl></div>
+</section>
+<section class="chapter" aria-labelledby="chapter-2">
+  <h2 id="chapter-2"><span class="chapter-number" aria-hidden="true">02</span><span>法国、日本、美国各有压力，也有同一种反馈 <a class="timestamp" href="https://www.bilibili.com/video/BV1SVkHzwEPF/?t=242">04:02</a></span></h2>
+  <p>三国路径各异，结果相似。持有人担心政府的还债压力而抛售长债，抛售推高收益率，政府借新债还旧债时就要付更高利息。这会进一步加重市场的担忧。</p>
+<figure class="branch"><figcaption>视频列举的三种压力</figcaption><div class="branch-grid"><div class="branch-item"><h3>法国 · 预算难削减</h3><p>议会分裂，降低开支与推进改革都遇到阻力，市场因此怀疑预算能否收紧。</p></div><div class="branch-item"><h3>日本 · 大买家退场</h3><p>政府倾向扩大财政支出，日本央行同时减少购债，长债市场要消化更多供给。</p></div><div class="branch-item"><h3>美国 · 买家结构改变</h3><p>高息新债逐步替换低息旧债，基金等对价格更敏感的买家占据更重要的位置。</p></div></div></figure>
+</section>
+<section class="chapter" aria-labelledby="chapter-3">
+  <h2 id="chapter-3"><span class="chapter-number" aria-hidden="true">03</span><span>中国为何出现相反走势 <a class="timestamp" href="https://www.bilibili.com/video/BV1SVkHzwEPF/?t=706">11:46</a></span></h2>
+  <p>视频把中国视为一个周期上的对照。内需偏弱而供给充足，物价压力较小，央行维持宽松。居民更多把钱存进银行，银行对国债的配置需求也能支撑债券价格，压低长期收益率。</p>
+</section>
+<section class="chapter" aria-labelledby="chapter-4">
+  <h2 id="chapter-4"><span class="chapter-number" aria-hidden="true">04</span><span>为什么以前债越借越多，利息压力却较小 <a class="timestamp" href="https://www.bilibili.com/video/BV1SVkHzwEPF/?t=801">13:21</a></span></h2>
+  <p>2008 年后，需求疲弱，央行降息购债，避险资金也流向国债。政府即使积累了更多债务，低利率仍能压住利息支出。疫情期间工厂和运输同时受阻，需求刺激碰上供给不足，通胀改变了央行的优先顺序。</p>
+<div class="pair"><div class="callout mint"><h3>金融危机后 · 借钱便宜</h3><p>央行和避险资金都在买债，长期与短期利率一起走低。</p></div><div class="callout"><h3>疫情后 · 融资变贵</h3><p>央行为压通胀加息、缩减持债，政府削减预算却难以同步推进。</p></div></div>
+</section>
+<section class="chapter" aria-labelledby="chapter-5">
+  <h2 id="chapter-5"><span class="chapter-number" aria-hidden="true">05</span><span>英国案例说明财政为何难以急转弯 <a class="timestamp" href="https://www.bilibili.com/video/BV1SVkHzwEPF/?t=1095">18:15</a></span></h2>
+  <p>节目回顾特拉斯时期减税方案引发的长债抛售，以及后来福利削减所遇到的反弹。主讲人还提出，英镑资产的境外需求减弱、传统养老金对长债的需求下降，可能放大了英国的融资压力。</p>
+<aside class="paper-note"><h3>这期视频的共同结论</h3><p>政府既要面对民众对开支的期待，也要面对市场对融资风险的重新定价。过去靠低息续债积累的压力，会在利率上升与买家退场时集中显现。</p></aside>
+</section>
+  <footer>
+    <details>
+      <summary>来源与处理说明</summary>
+      <p>依据登录后取得的 B 站本集中文自动字幕（ai-zh）整理，共 734 条，覆盖 00:00.66–22:00.34。章节链接均指向 B 站单集原视频；视频中的案例与解释按主讲人的表述归纳。</p>
+      <p><a href="https://www.bilibili.com/video/BV1SVkHzwEPF/">B 站原视频与中文字幕</a></p>
+    </details>
+    <p class="footer-line"><span>视频报告 · 速览</span><a href="https://www.bilibili.com/video/BV1SVkHzwEPF/">原视频</a></p>
+  </footer>
+</article>
+</main>
+</body>
+</html>
