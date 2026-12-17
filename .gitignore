@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+.bilibili-cli/
+credential.json
+*qrcode*.png
+*bilibili-login*.png
+*.vtt
+*.srt
+outputs/
