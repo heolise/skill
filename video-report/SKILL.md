@@ -12,7 +12,7 @@ description: 将 B 站、YouTube、本地视频或字幕做成独立的 HTML 总
 | `anydesign` | 从截图、参考网站或 Figma 提取设计规范，生成并校验 `design.md` |
 | `video-report-html` | 将提炼后的内容按选定的 `design.md` 渲染成 HTML 并检查 |
 
-本目录随附 `skills/video-content/` 和 `skills/video-report-html/`。从仓库直接调用时可读取这些入口，全局安装后按技能名调用。
+本目录随附 `skills/video-content/` 和 `skills/video-report-html/`。从仓库直接调用时可读取这些入口。安装后可以按技能名调用。
 
 ## 确定设计输入
 

@@ -12,9 +12,13 @@
 
 ## 安装
 
-把下面这段直接发给 Codex 或支持 Skills 的 Agent：
+把下面这段直接发给 Codex：
 
-> 请从 https://github.com/heolise/skill/tree/skill/video-report 安装这套 Codex 技能。把 `video-report/SKILL.md` 安装为全局技能 `video-report`，再把 `video-report/skills/video-content/` 和 `video-report/skills/video-report-html/` 分别完整安装为两个全局技能，保留各自的脚本和资源。先检查已有同名技能，遇到冲突时告诉我。检查 uv 和 Python 3.12，整理 B 站视频时按需安装 bilibili-cli，从截图、网站或 Figma 提取新设计时按需安装 AnyDesign。完成后告诉我怎么调用 `$video-report`。
+> 请从 https://github.com/heolise/skill/tree/skill/video-report 将这套技能安装到当前项目的 `.agents/skills/`，一并安装 `video-content` 和 `video-report-html`，保留脚本和资源。先检查同名技能，遇到版本冲突时说明情况。完成后告诉我怎么用 `$video-report`。
+
+HTML 渲染和本地转写使用 uv 与 Python 3.12。读 B 站字幕时使用 bilibili-cli，从视觉参考提取新设计时使用 AnyDesign，按用途检查依赖。
+
+需要跨项目使用时，可在提示词里改为「用户级安装」。[Codex 技能目录说明](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
 
 ## 技能目录
 
